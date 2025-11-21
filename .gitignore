@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# Flask
+instance/
+.webassets-cache
+backend/database/*.db
+backend/static/uploads/*
+!backend/static/uploads/.gitkeep
+backend/static/reports/*
+!backend/static/reports/.gitkeep
+
+# PyTorch Models
+backend/ml/*.pt
+backend/ml/*.pth
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+
+# Dataset (user will add their own)
+dataset/train/real/*
+dataset/train/ai/*
+dataset/test/real/*
+dataset/test/ai/*
+!dataset/**/*.md
+!dataset/**/.gitkeep

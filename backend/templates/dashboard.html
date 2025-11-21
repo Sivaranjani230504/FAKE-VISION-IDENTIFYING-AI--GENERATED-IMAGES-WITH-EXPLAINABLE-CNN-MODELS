@@ -28,6 +28,19 @@
 </div>
 {% endif %}
 
+{% if not model_ready %}
+<div class="alert alert-info">
+    <strong>⚠️ Model Not Trained Yet</strong><br>
+    The AI detection model hasn't been trained. To use the detection feature:<br>
+    <ol style="margin: 10px 0 0 20px; color: #ffffff !important;">
+        <li>Add 600 images to the dataset folders (see README.md)</li>
+        <li>Run training: <code style="background: #2a2f45; padding: 2px 6px; border-radius: 3px;">python backend/ml/train_model.py</code></li>
+        <li>Restart the server</li>
+    </ol>
+    Until then, predictions will show "Model Not Trained" status.
+</div>
+{% endif %}
+
 <div class="card">
     <h2 style="color: #ffffff !important;">Upload Image for Detection</h2>
     <p style="color: #ffffff !important; margin-bottom: 20px;">Upload an image to detect if it's AI-generated or real</p>

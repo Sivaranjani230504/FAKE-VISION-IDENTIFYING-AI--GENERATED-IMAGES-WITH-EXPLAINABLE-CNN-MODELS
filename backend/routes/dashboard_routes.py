@@ -32,7 +32,11 @@ def index():
             'created_at': pred.created_at.strftime('%Y-%m-%d %H:%M:%S') if pred.created_at else 'N/A'
         })
     
-    return render_template('dashboard.html', user=user, predictions=predictions_data)
+    from config import Config
+    import os
+    model_ready = os.path.exists(Config.MODEL_PATH)
+    
+    return render_template('dashboard.html', user=user, predictions=predictions_data, model_ready=model_ready)
 
 @dashboard_bp.route('/')
 def home():
