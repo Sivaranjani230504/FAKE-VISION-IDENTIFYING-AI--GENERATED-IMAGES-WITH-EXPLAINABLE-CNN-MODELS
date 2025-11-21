@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CIFAKE-X AI Detection{% endblock %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0A0F1F !important;
+            color: #ffffff !important;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            color: #ffffff !important;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            color: #ffffff !important;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #ffffff !important;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: #1a1f35 !important;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            color: #ffffff !important;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ffffff !important;
+            font-size: 14px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #444 !important;
+            border-radius: 5px;
+            font-size: 14px;
+            background: #2a2f45 !important;
+            color: #ffffff !important;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #888 !important;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea !important;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ffffff !important;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #4a5568;
+            color: #ffffff !important;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6578;
+        }
+
+        .btn-danger {
+            background: #e53e3e;
+            color: #ffffff !important;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: #ffffff !important;
+        }
+
+        .alert-success {
+            background: #38a169;
+            border-left: 4px solid #2f855a;
+        }
+
+        .alert-error {
+            background: #e53e3e;
+            border-left: 4px solid #c53030;
+        }
+
+        .alert-info {
+            background: #3182ce;
+            border-left: 4px solid #2c5282;
+        }
+
+        .nav {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: #1a1f35;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .nav a:hover {
+            background: #667eea;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #444;
+            color: #ffffff !important;
+        }
+
+        th {
+            background: #2a2f45 !important;
+            font-weight: 600;
+            color: #ffffff !important;
+        }
+
+        tr:hover {
+            background: #2a2f45;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #ffffff !important;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #ffffff !important;
+            line-height: 1.6;
+        }
+
+        a {
+            color: #667eea !important;
+        }
+
+        a:hover {
+            color: #764ba2 !important;
+        }
+
+        .password-input-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #888 !important;
+            font-size: 18px;
+            user-select: none;
+        }
+
+        .password-toggle:hover {
+            color: #ffffff !important;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.nextElementSibling;
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = '👁️';
+            } else {
+                input.type = 'password';
+                icon.textContent = '👁️‍🗨️';
+            }
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Login - CIFAKE-X{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>🚀 CIFAKE-X AI Detection</h1>
+    <p>AI vs Real Image Detection System</p>
+</div>
+
+<div class="card" style="max-width: 450px; margin: 0 auto;">
+    <h2 style="text-align: center; margin-bottom: 30px; color: #ffffff !important;">Login</h2>
+    
+    {% if error %}
+    <div class="alert alert-error">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    {% if success %}
+    <div class="alert alert-success">
+        {{ success }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="/auth/login">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="yourname@gmail.com" value="{{ request.form.email or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-input-wrapper">
+                <input type="password" id="password" name="password" required placeholder="Enter your password">
+                <span class="password-toggle" onclick="togglePasswordVisibility('password')">👁️‍🗨️</span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Login</button>
+    </form>
+
+    <p style="text-align: center; margin-top: 20px; color: #ffffff !important;">
+        Don't have an account? <a href="/auth/register" style="color: #667eea !important;">Register here</a>
+    </p>
+
+    <div style="margin-top: 30px; padding: 15px; background: #2a2f45; border-radius: 5px;">
+        <p style="text-align: center; color: #888 !important; margin-bottom: 10px; font-size: 14px;">
+            <strong>Admin Login:</strong>
+        </p>
+        <p style="text-align: center; color: #ffffff !important; font-size: 13px;">
+            Email: admin@cifakeai.com<br>
+            Password: Admin@123
+        </p>
+    </div>
+</div>
+{% endblock %}

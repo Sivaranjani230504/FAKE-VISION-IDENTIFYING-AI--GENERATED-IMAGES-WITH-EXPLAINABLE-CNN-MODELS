@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CIFAKE-X{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>🚀 CIFAKE-X AI Detection Dashboard</h1>
+    <p>Welcome, {{ user.name }}!</p>
+</div>
+
+<div class="nav">
+    <a href="/dashboard">Dashboard</a>
+    {% if user.is_admin %}
+    <a href="/admin/panel">Admin Panel</a>
+    {% endif %}
+    <a href="/auth/logout">Logout</a>
+</div>
+
+{% if error %}
+<div class="alert alert-error">
+    {{ error }}
+</div>
+{% endif %}
+
+{% if success %}
+<div class="alert alert-success">
+    {{ success }}
+</div>
+{% endif %}
+
+<div class="card">
+    <h2 style="color: #ffffff !important;">Upload Image for Detection</h2>
+    <p style="color: #ffffff !important; margin-bottom: 20px;">Upload an image to detect if it's AI-generated or real</p>
+    
+    <form method="POST" action="/ml/predict" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="image">Select Image (PNG, JPG, JPEG)</label>
+            <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg" required style="padding: 10px;">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Analyze Image</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2 style="color: #ffffff !important;">Your Prediction History</h2>
+    
+    {% if predictions %}
+    <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Classification</th>
+                <th>Confidence</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prediction in predictions %}
+            <tr>
+                <td>
+                    <img src="/{{ prediction.image_path }}" alt="Uploaded" style="width: 80px; height: 80px; object-fit: cover; border-radius: 5px;">
+                </td>
+                <td style="color: #ffffff !important;">
+                    <strong>{{ prediction.classification }}</strong>
+                </td>
+                <td style="color: #ffffff !important;">{{ prediction.confidence }}%</td>
+                <td style="color: #ffffff !important;">{{ prediction.created_at }}</td>
+                <td>
+                    <a href="/ml/result/{{ prediction.id }}" class="btn btn-secondary" style="font-size: 12px; padding: 8px 15px;">View Details</a>
+                    <a href="/report/generate/{{ prediction.id }}" class="btn btn-primary" style="font-size: 12px; padding: 8px 15px; margin-left: 5px;">Download PDF</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="text-align: center; color: #888 !important; padding: 40px;">
+        No predictions yet. Upload an image above to get started!
+    </p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Result - CIFAKE-X{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>🚀 CIFAKE-X Detection Result</h1>
+    <p>Analysis Complete</p>
+</div>
+
+<div class="nav">
+    <a href="/dashboard">Back to Dashboard</a>
+    <a href="/report/generate/{{ prediction.id }}" class="btn btn-primary">Download PDF Report</a>
+</div>
+
+<div class="card">
+    <h2 style="color: #ffffff !important; text-align: center;">Detection Results</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+        <div>
+            <h3 style="color: #ffffff !important; text-align: center;">Original Image</h3>
+            <img src="/{{ prediction.image_path }}" alt="Original" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        </div>
+        
+        <div>
+            <h3 style="color: #ffffff !important; text-align: center;">GradCAM Heatmap</h3>
+            {% if prediction.gradcam_path %}
+            <img src="/{{ prediction.gradcam_path }}" alt="GradCAM" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+            {% else %}
+            <div style="background: #2a2f45; padding: 40px; text-align: center; border-radius: 10px;">
+                <p style="color: #888 !important;">GradCAM not available</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="color: #ffffff !important;">Classification Details</h3>
+    
+    <table style="margin-top: 20px;">
+        <tr>
+            <td style="color: #ffffff !important;"><strong>Classification:</strong></td>
+            <td style="color: #ffffff !important; font-size: 18px;">
+                <strong>{{ prediction.classification }}</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="color: #ffffff !important;"><strong>Confidence:</strong></td>
+            <td style="color: #ffffff !important; font-size: 18px;">
+                <strong>{{ prediction.confidence }}%</strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="color: #ffffff !important;"><strong>Analysis Date:</strong></td>
+            <td style="color: #ffffff !important;">{{ prediction.created_at }}</td>
+        </tr>
+        <tr>
+            <td style="color: #ffffff !important;"><strong>User:</strong></td>
+            <td style="color: #ffffff !important;">{{ prediction.user_name }}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="card" style="background: #2a2f45 !important;">
+    <h3 style="color: #ffffff !important;">Understanding Your Results</h3>
+    <p style="color: #ffffff !important; line-height: 1.8;">
+        <strong style="color: #ffffff !important;">Classification:</strong> Indicates whether the image is AI-generated or real based on our deep learning model.<br><br>
+        <strong style="color: #ffffff !important;">Confidence:</strong> The model's certainty in its prediction (higher is more confident).<br><br>
+        <strong style="color: #ffffff !important;">GradCAM Heatmap:</strong> Visual explanation showing which parts of the image the AI focused on when making its decision. Brighter areas indicate higher importance.
+    </p>
+</div>
+{% endblock %}

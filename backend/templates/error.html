@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Error - CIFAKE-X{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>⚠️ Error</h1>
+    <p>Something went wrong</p>
+</div>
+
+<div class="card" style="text-align: center;">
+    <h2 style="color: #e53e3e !important; margin-bottom: 20px;">{{ error or "An unexpected error occurred" }}</h2>
+    
+    <p style="color: #ffffff !important; margin-bottom: 30px;">
+        {{ message or "Please try again or contact support if the problem persists." }}
+    </p>
+    
+    <div style="display: flex; gap: 15px; justify-content: center;">
+        <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
+        <a href="/auth/login" class="btn btn-secondary">Login</a>
+    </div>
+</div>
+{% endblock %}
