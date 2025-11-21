@@ -17,12 +17,11 @@ model = None
 
 def init_ml():
     global predictor, model
-    model_path = os.path.join('backend', Config.MODEL_PATH)
-    if os.path.exists(model_path):
-        predictor = ImagePredictor(model_path)
+    if os.path.exists(Config.MODEL_PATH):
+        predictor = ImagePredictor(Config.MODEL_PATH)
         model = predictor.model
     else:
-        print(f"Model not found at {model_path}")
+        print(f"Model not found at {Config.MODEL_PATH}")
 
 def login_required(f):
     def wrapper(*args, **kwargs):

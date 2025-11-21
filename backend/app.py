@@ -30,9 +30,9 @@ def create_app():
     app.register_blueprint(report_bp)
     
     with app.app_context():
-        os.makedirs('database', exist_ok=True)
-        os.makedirs('static/uploads', exist_ok=True)
-        os.makedirs('static/reports', exist_ok=True)
+        os.makedirs(Config.DB_DIR, exist_ok=True)
+        os.makedirs(Config.UPLOAD_FOLDER, exist_ok=True)
+        os.makedirs(Config.REPORTS_FOLDER, exist_ok=True)
         
         init_database(app)
         

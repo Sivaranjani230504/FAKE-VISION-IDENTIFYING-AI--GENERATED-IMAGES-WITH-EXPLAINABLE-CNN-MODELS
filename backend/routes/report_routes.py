@@ -24,7 +24,8 @@ def generate(prediction_id):
     
     user = User.query.get(prediction.user_id)
     
-    reports_dir = ensure_dir_exists('static/reports')
+    from config import Config
+    reports_dir = ensure_dir_exists(Config.REPORTS_FOLDER)
     report_filename = f"report_{prediction_id}_{user.id}.pdf"
     report_path = os.path.join(reports_dir, report_filename)
     
