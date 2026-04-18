@@ -11,38 +11,46 @@ class User(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     is_admin = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
-    
+
     predictions = db.relationship('Prediction', backref='user', lazy=True, cascade='all, delete-orphan')
-    
-    def to_dict(self):
-        return {
-            'id': self.id,
-            'name': self.name,
-            'email': self.email,
-            'mobile': self.mobile,
-            'is_admin': self.is_admin,
-            'created_at': self.created_at.isoformat() if self.created_at else None
-        }
+
 
 class Prediction(db.Model):
     __tablename__ = 'predictions'
-    
+
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
     image_path = db.Column(db.String(255), nullable=False)
-    gradcam_path = db.Column(db.String(255), nullable=True)
+    gradcam_path = db.Column(db.String(255))
     classification = db.Column(db.String(50), nullable=False)
     confidence = db.Column(db.Float, nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    # ✅ ONE-SIDE RELATIONSHIP
+    reviews = db.relationship(
+        'Review',
+        backref='prediction',
+        lazy=True,
+        cascade='all, delete-orphan'
+    )
+
+
+class Review(db.Model):
+    __tablename__ = 'reviews'
     
-    def to_dict(self):
-        return {
-            'id': self.id,
-            'user_id': self.user_id,
-            'user_name': self.user.name if self.user else 'Unknown',
-            'image_path': self.image_path,
-            'gradcam_path': self.gradcam_path,
-            'classification': self.classification,
-            'confidence': round(self.confidence * 100, 2),
-            'created_at': self.created_at.isoformat() if self.created_at else None
-        }
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    prediction_id = db.Column(db.Integer, db.ForeignKey('predictions.id'), nullable=False)
+
+    rating = db.Column(db.Integer, nullable=False)
+    comment = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    # ✅ REQUIRED FOR REVIEW SYSTEM
+    is_approved = db.Column(db.Boolean, default=True)
+    helpful_count = db.Column(db.Integer, default=0)
+    trust_score = db.Column(db.Integer, default=1)
+
+    user = db.relationship('User', backref='reviews', lazy=True)
+    
+

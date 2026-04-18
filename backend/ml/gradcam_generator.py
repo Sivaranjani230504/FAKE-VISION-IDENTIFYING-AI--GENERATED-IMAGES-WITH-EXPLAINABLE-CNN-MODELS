@@ -44,7 +44,7 @@ class GradCAMGenerator:
             heatmap = heatmap.cpu().numpy()
             
             heatmap_resized = cv2.resize(heatmap, (original_image.width, original_image.height))
-            heatmap_colored = cv2.applyColorMap(np.uint8(255 * heatmap_resized), cv2.COLORMAP_JET)
+            heatmap_colored = cv2.applyColorMap(np.uint8(np.clip(255 * heatmap_resized, 0, 255)), cv2.COLORMAP_JET)
             
             original_array = np.array(original_image)
             superimposed = cv2.addWeighted(original_array, 0.6, heatmap_colored, 0.4, 0)

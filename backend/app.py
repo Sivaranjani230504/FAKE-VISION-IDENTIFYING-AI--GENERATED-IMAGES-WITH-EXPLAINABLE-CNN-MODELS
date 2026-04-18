@@ -13,6 +13,7 @@ from routes.dashboard_routes import dashboard_bp
 from routes.ml_routes import ml_bp, init_ml
 from routes.admin_routes import admin_bp
 from routes.report_routes import report_bp
+from routes.review_routes import review_bp
 
 def create_app():
     app = Flask(__name__)
@@ -28,7 +29,8 @@ def create_app():
     app.register_blueprint(ml_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(report_bp)
-    
+    app.register_blueprint(review_bp)
+
     with app.app_context():
         os.makedirs(Config.DB_DIR, exist_ok=True)
         os.makedirs(Config.UPLOAD_FOLDER, exist_ok=True)

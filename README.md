@@ -12,6 +12,8 @@ A production-grade AI detection system that identifies AI-generated images vs re
 - **Dark Theme UI**: Modern interface with complete visibility (all text visible)
 - **Password Toggle**: Show/hide password functionality for security
 
+- **Training History**: View detailed history of the model's training, including loss and accuracy for each epoch.
+
 ## 📁 Project Structure
 
 ```
@@ -36,7 +38,8 @@ cifake_x_project/
 │   │   ├── predictor.py       # Prediction logic
 │   │   ├── gradcam_generator.py # GradCAM heatmaps
 │   │   ├── train_model.py     # Training script
-│   │   └── cifake_cnn.pt      # Trained model (created after training)
+│   │   ├── cifake_cnn.pt      # Trained model (created after training)
+│   │   └── training_history.json # Training history
 │   │
 │   ├── utils/                 # Utility functions
 │   │   ├── validators.py
@@ -46,6 +49,7 @@ cifake_x_project/
 │   │   └── helpers.py
 │   │
 │   ├── templates/             # HTML templates
+│   │   ├── history.html       # Training history page
 │   ├── static/                # Static files
 │   └── database/              # SQLite database
 │
@@ -93,6 +97,7 @@ This will:
 - Train the PyTorch CNN model for 10 epochs
 - Save the model to `backend/ml/cifake_cnn.pt`
 - Display training progress and accuracy
+- Save the training history to `backend/ml/training_history.json`
 
 ### 4. Run the Application
 
@@ -145,6 +150,7 @@ The server will start on: `http://localhost:5000`
 - Upload images for AI detection
 - View prediction history
 - See GradCAM heatmaps
+- View training history
 - Download PDF reports
 
 ### For Admins

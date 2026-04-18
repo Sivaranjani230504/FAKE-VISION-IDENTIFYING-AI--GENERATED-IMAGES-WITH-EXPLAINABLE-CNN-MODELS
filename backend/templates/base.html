@@ -225,11 +225,65 @@
         .password-toggle:hover {
             color: #ffffff !important;
         }
+
+        /* Star Rating CSS */
+        .star-rating {
+            display: inline-block;
+            unicode-bidi: bidi-override;
+            direction: rtl;
+            text-align: left;
+            font-size: 30px;
+        }
+        .star-rating > input {
+            display: none;
+        }
+        .star-rating > label {
+            float: right;
+            padding: 0 5px;
+            cursor: pointer;
+            color: #ccc !important;
+            transition: color .2s ease-in-out;
+        }
+        .star-rating > input:checked ~ label,
+        .star-rating > input:checked ~ label ~ label,
+        .star-rating > label:hover,
+        .star-rating > label:hover ~ label {
+            color: #ffc107 !important; /* Gold color for stars */
+        }
+        .star-rating > input:checked + label:hover,
+        .star-rating > input:checked ~ label:hover,
+        .star-rating > label:hover ~ input:checked ~ label,
+        .star-rating > input:checked ~ label:hover ~ label {
+            color: #ffc107 !important;
+        }
     </style>
     {% block extra_css %}{% endblock %}
 </head>
 <body>
     <div class="container">
+
+        <!-- Project Title -->
+        <div class="header">
+            <h1>🚀 CIFAKE-X AI Detection Dashboard</h1>
+            {% if user %}
+                <p>Welcome, {{ user.name }}!</p>
+            {% endif %}
+        </div>
+
+        <!-- ✅ NAVIGATION (ONLY AFTER LOGIN, BELOW TITLE) -->
+        {% if user %}
+        <div class="nav">
+            <a href="/dashboard">Dashboard</a>
+            <a href="{{ url_for('ml.history') }}">Training History</a>
+
+            {% if user.is_admin %}
+                <a href="/admin/panel">Admin Panel</a>
+            {% endif %}
+
+            <a href="/auth/logout">Logout</a>
+        </div>
+        {% endif %}
+
         {% block content %}{% endblock %}
     </div>
 
@@ -237,16 +291,14 @@
         function togglePasswordVisibility(inputId) {
             const input = document.getElementById(inputId);
             const icon = input.nextElementSibling;
-            
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.textContent = '👁️';
-            } else {
-                input.type = 'password';
-                icon.textContent = '👁️‍🗨️';
-            }
+            input.type = input.type === 'password' ? 'text' : 'password';
+            icon.textContent = input.type === 'password' ? '👁️‍🗨️' : '👁️';
         }
     </script>
-    {% block extra_js %}{% endblock %}
+
+    {% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    {% endblock %}
 </body>
 </html>

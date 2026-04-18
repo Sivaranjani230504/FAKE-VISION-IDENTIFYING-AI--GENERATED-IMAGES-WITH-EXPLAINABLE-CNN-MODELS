@@ -1,16 +1,10 @@
 from flask import Blueprint, render_template, session, redirect, url_for
+import os
 from models import User, Prediction
 from extensions import db
+from utils.decorators import login_required
 
 dashboard_bp = Blueprint('dashboard', __name__)
-
-def login_required(f):
-    def wrapper(*args, **kwargs):
-        if 'user_id' not in session:
-            return redirect(url_for('auth.login'))
-        return f(*args, **kwargs)
-    wrapper.__name__ = f.__name__
-    return wrapper
 
 @dashboard_bp.route('/dashboard')
 @login_required
@@ -26,14 +20,14 @@ def index():
     for pred in predictions:
         predictions_data.append({
             'id': pred.id,
-            'image_path': pred.image_path,
+            'image_path': url_for('static', filename='uploads/' + os.path.basename(pred.image_path)) if pred.image_path else None,
+            'gradcam_path': url_for('static', filename='uploads/' + os.path.basename(pred.gradcam_path)) if pred.gradcam_path else None,
             'classification': pred.classification,
             'confidence': round(pred.confidence * 100, 2),
             'created_at': pred.created_at.strftime('%Y-%m-%d %H:%M:%S') if pred.created_at else 'N/A'
         })
     
     from config import Config
-    import os
     model_ready = os.path.exists(Config.MODEL_PATH)
     
     return render_template('dashboard.html', user=user, predictions=predictions_data, model_ready=model_ready)

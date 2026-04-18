@@ -2,9 +2,9 @@ flask==3.0.3
 flask-cors==4.0.1
 flask-sqlalchemy==3.1.1
 
-torch==2.5.0
-torchvision==0.20.0
-torchcam==0.5.5
+torch==2.6.0
+torchvision==0.21.0
+torchcam==0.4.1
 
 numpy==1.26.4
 pillow==10.4.0

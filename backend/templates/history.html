@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Training History{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mt-5">Training History</h1>
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">Model Training Details</h5>
+            {% if history %}
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>Training Time:</strong> {{ history.training_time }} seconds</li>
+                <li class="list-group-item"><strong>Total Epochs:</strong> {{ history.total_epochs }}</li>
+                <li class="list-group-item"><strong>Learning Rate:</strong> {{ history.learning_rate }}</li>
+            </ul>
+            <h5 class="card-title mt-4">Epoch Details</h5>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">Epoch</th>
+                        <th scope="col">Training Loss</th>
+                        <th scope="col">Training Accuracy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for epoch in history.epochs %}
+                    <tr>
+                        <td>{{ epoch.epoch }}</td>
+                        <td>{{ "%.4f"|format(epoch.loss) }}</td>
+                        <td>{{ "%.2f"|format(epoch.accuracy * 100) }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No training history found. Please train the model first.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

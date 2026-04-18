@@ -2,19 +2,10 @@ from flask import Blueprint, render_template, session, redirect, url_for, reques
 from models import User, Prediction
 from extensions import db
 from utils.helpers import clean_uploads_folder
+from utils.decorators import admin_required
 from config import Config
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
-
-def admin_required(f):
-    def wrapper(*args, **kwargs):
-        if 'user_id' not in session:
-            return redirect(url_for('auth.login'))
-        if not session.get('is_admin', False):
-            return render_template('error.html', error="Access Denied", message="Admin privileges required")
-        return f(*args, **kwargs)
-    wrapper.__name__ = f.__name__
-    return wrapper
 
 @admin_bp.route('/panel')
 @admin_required

@@ -2,17 +2,10 @@ from flask import Blueprint, send_file, session, redirect, url_for, render_templ
 from models import User, Prediction
 from utils.report_generator import generate_pdf_report
 from utils.helpers import ensure_dir_exists
+from utils.decorators import login_required
 import os
 
 report_bp = Blueprint('report', __name__, url_prefix='/report')
-
-def login_required(f):
-    def wrapper(*args, **kwargs):
-        if 'user_id' not in session:
-            return redirect(url_for('auth.login'))
-        return f(*args, **kwargs)
-    wrapper.__name__ = f.__name__
-    return wrapper
 
 @report_bp.route('/generate/<int:prediction_id>')
 @login_required

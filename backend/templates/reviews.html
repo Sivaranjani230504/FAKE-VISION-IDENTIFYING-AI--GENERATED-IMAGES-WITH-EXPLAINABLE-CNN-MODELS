@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Reviews{% endblock %}
+
+{% block content %}
+<h2>Reviews for Prediction #{{ prediction.id }}</h2>
+
+{% if reviews %}
+    {% for review in reviews %}
+        <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+            <strong>Rating:</strong> ⭐ {{ review.rating }} / 5 <br>
+            <strong>Comment:</strong> {{ review.comment or "No comment" }} <br>
+            <small>
+                By User {{ review.user_id }} |
+                {{ review.created_at.strftime('%Y-%m-%d %H:%M') }}
+            </small>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No reviews yet.</p>
+{% endif %}
+
+<hr>
+
+<h3>Submit Your Review</h3>
+
+<form method="POST"
+      action="{{ url_for('review.submit_review', prediction_id=prediction.id) }}">
+
+    <label>Rating</label>
+    <select name="rating" required>
+        <option value="5">⭐⭐⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="1">⭐</option>
+    </select>
+
+    <br><br>
+
+    <textarea name="comment"
+              rows="3"
+              placeholder="Write your review..."></textarea>
+
+    <br><br>
+
+    <button type="submit" class="btn btn-primary">
+        Submit Review
+    </button>
+</form>
+{% endblock %}
